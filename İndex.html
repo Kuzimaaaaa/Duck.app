@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #000;
+            color: #0f0;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Matrix rain effect */
+        .matrix-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .matrix-rain span {
+            position: absolute;
+            color: #0f0;
+            font-size: 14px;
+            text-shadow: 0 0 5px #0f0;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Content container */
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Main title */
+        .main-title {
+            font-size: 6rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+            letter-spacing: 4px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+            }
+            to {
+                text-shadow: 0 0 15px #0f0, 0 0 30px #0f0, 0 0 40px #0f0;
+            }
+        }
+
+        /* Stats table */
+        .stats-table {
+            background: rgba(0, 20, 0, 0.7);
+            border: 2px solid #0f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        .stats-table h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-decoration: underline;
+        }
+
+        .stats-table table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .stats-table td {
+            padding: 10px 20px;
+            border: 1px solid #0f0;
+            font-size: 1.1rem;
+        }
+
+        .stats-table td:first-child {
+            font-weight: bold;
+            text-align: right;
+            padding-right: 30px;
+        }
+
+        .stats-table td:last-child {
+            text-align: left;
+            padding-left: 30px;
+        }
+
+        /* Admin table */
+        .admin-table {
+            background: rgba(0, 20, 0, 0.7);
+            border: 2px solid #0f0;
+            border-radius: 8px;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        .admin-table h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-decoration: underline;
+        }
+
+        .admin-table table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 12px;
+            border: 1px solid #0f0;
+            text-align: left;
+        }
+
+        .admin-table th {
+            background: rgba(0, 50, 0, 0.5);
+            font-weight: bold;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .stats-table td:first-child {
+                padding-right: 15px;
+            }
+            
+            .stats-table td:last-child {
+                padding-left: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .stats-table,
+            .admin-table {
+                padding: 15px;
+            }
+            
+            .stats-table td,
+            .admin-table th,
+            .admin-table td {
+                padding: 8px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix rain background -->
+    <div class="matrix-rain" id="matrixRain"></div>
+
+    <!-- Main content -->
+    <div class="content">
+        <h1 class="main-title">Duck</h1>
+        
+        <!-- Stats table -->
+        <div class="stats-table">
+            <h3>Tasks Performed</h3>
+            <table>
+                <tr>
+                    <td>Discord Servers Launched:</td>
+                    <td>113</td>
+                </tr>
+                <tr>
+                    <td>Bots Created:</td>
+                    <td>1,204</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Admin table -->
+        <div class="admin-table">
+            <h3>Admin Contact Information</h3>
+            <table>
+                <tr>
+                    <th>Contact Method</th>
+                    <th>Details</th>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td>l4613493@gmail.com</td>
+                </tr>
+                <tr>
+                    <td>Discord</td>
+                    <td>Duck.app</td>
+                </tr>
+                <tr>
+                    <td>Bilgi</td>
+                    <td>Tüm Sunucular Patlatılabilir ve Bu İşlem Botla, 10 Kişilik Bir Ekiple Yapılır</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Create matrix rain effect
+        const matrixRain = document.getElementById('matrixRain');
+        const chars = ['0', '1'];
+        const fontSize = 14;
+        const columns = Math.floor(window.innerWidth / fontSize);
+        
+        // Create drops for each column
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * -100; // Random starting position
+        }
+        
+        function createMatrixRain() {
+            matrixRain.innerHTML = '';
+            
+            for (let i = 0; i < columns; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.style.left = (i * fontSize) + 'px';
+                span.style.top = drops[i] + 'px';
+                span.style.animationDuration = (Math.random() * 3 + 2) + 's'; // 2-5 seconds
+                matrixRain.appendChild(span);
+                
+                // Reset drop position when it goes off screen
+                drops[i] += fontSize;
+                if (drops[i] > window.innerHeight && Math.random() > 0.975) {
+                    drops[i] = Math.random() * -100;
+                }
+            }
+            
+            requestAnimationFrame(createMatrixRain);
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const newColumns = Math.floor(window.innerWidth / fontSize);
+            if (newColumns !== columns) {
+                location.reload(); // Simple reload to recalculate columns
+            }
+        });
+        
+        // Start the matrix rain
+        createMatrixRain();
+    </script>
+</body>
+</html>
+```
